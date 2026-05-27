@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "876799581069",
+    "project_id": "gokarn-trip",
+    "storage_bucket": "gokarn-trip.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:876799581069:android:3507683b35240d5b607bc4",
+        "android_client_info": {
+          "package_name": "com.example.gokarn_trip"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9Bxg_FTwJV6lro6fmiCqk8hr5qup4Ejo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
