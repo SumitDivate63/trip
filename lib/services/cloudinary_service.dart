@@ -1,11 +1,12 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:cloudinary_sdk/cloudinary_sdk.dart';
 import '../cloudinary_config.dart';
 
 class CloudinaryService {
   final _cloudinary = CloudinaryConfig.cloudinary;
 
-  Future<String?> uploadFile({
+  Future<Map<String, dynamic>> uploadFile({
     required File file,
     required String folder,
     required CloudinaryResourceType resourceType,
@@ -20,12 +21,12 @@ class CloudinaryService {
       );
 
       if (response.isSuccessful) {
-        return response.secureUrl;
+        return {'url': response.secureUrl, 'error': null};
+      } else {
+        return {'url': null, 'error': response.error ?? 'Unknown error'};
       }
-      return null;
     } catch (e) {
-      print('Cloudinary upload error: $e');
-      return null;
+      return {'url': null, 'error': e.toString()};
     }
   }
 

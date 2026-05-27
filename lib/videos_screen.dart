@@ -114,7 +114,14 @@ class VideosScreen extends StatelessWidget {
       right: 24,
       bottom: 120,
       child: FloatingActionButton(
-        onPressed: () => context.read<UploadProvider>().uploadVideo(),
+        onPressed: () async {
+          final result = await context.read<UploadProvider>().uploadVideo();
+          if (result != null && context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(result)),
+            );
+          }
+        },
         backgroundColor: const Color(0xFF7000ff),
         child: const Icon(Icons.video_call, color: Colors.white),
       ),

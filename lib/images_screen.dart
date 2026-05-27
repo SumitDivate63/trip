@@ -155,7 +155,14 @@ class ImagesScreen extends StatelessWidget {
       right: 24,
       bottom: 120,
       child: FloatingActionButton(
-        onPressed: () => context.read<UploadProvider>().uploadImages(),
+        onPressed: () async {
+          final result = await context.read<UploadProvider>().uploadImages();
+          if (result != null && context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(result)),
+            );
+          }
+        },
         backgroundColor: const Color(0xFF7000ff),
         child: const Icon(Icons.add_photo_alternate, color: Colors.white),
       ),

@@ -38,11 +38,15 @@ class FirestoreService {
     return _db
         .collection('media')
         .where('mediaType', isEqualTo: type)
-        .orderBy('uploadedAt', descending: true)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => MediaModel.fromFirestore(doc.data(), doc.id))
-            .toList());
+        .map((snapshot) {
+      final list = snapshot.docs
+          .map((doc) => MediaModel.fromFirestore(doc.data(), doc.id))
+          .toList();
+      // Sort client-side to avoid index requirement
+      list.sort((a, b) => b.uploadedAt.compareTo(a.uploadedAt));
+      return list;
+    });
   }
 
   Future<void> saveMedia(MediaModel media) async {
@@ -54,11 +58,15 @@ class FirestoreService {
     return _db
         .collection('notes')
         .where('memberId', isEqualTo: memberId)
-        .orderBy('timestamp', descending: true)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => NoteModel.fromFirestore(doc.data(), doc.id))
-            .toList());
+        .map((snapshot) {
+      final list = snapshot.docs
+          .map((doc) => NoteModel.fromFirestore(doc.data(), doc.id))
+          .toList();
+      // Sort client-side to avoid index requirement
+      list.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+      return list;
+    });
   }
 
   Future<void> addNote(NoteModel note) async {
